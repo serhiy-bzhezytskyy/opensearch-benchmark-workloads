@@ -10,7 +10,7 @@
     },
     {
       "name": "transform",
-      "description": "Indexes the whole document corpus using OpenSearch default settings and run transforms to pivot data by terms, date and geo tiles.",
+      "description": "Indexes the whole document corpus using OpenSearch default settings and run transforms to pivot data by terms and date.",
       "default": false,
       "schedule": [
         {% with default_index_settings={}, index_name="eventdata" %}
@@ -103,8 +103,7 @@
           "operation": {
             "operation-type": "wait-for-transform",
             "transform-id": "transform-group-by-terms",
-            "transform-timeout": 1800,
-            "timeout": "30m"
+            "transform-timeout": 1800
           }
         },
         {
@@ -178,8 +177,7 @@
           "operation": {
             "operation-type": "wait-for-transform",
             "transform-id": "transform-group-by-minute",
-            "transform-timeout": 1800,
-            "timeout": "30m"
+            "transform-timeout": 1800
           }
         }
       ]
